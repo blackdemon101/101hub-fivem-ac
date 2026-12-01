@@ -1,0 +1,177 @@
+<!doctype html>
+<!-- 101 Hub Anti-Cheat
+     Developed by Black Demon
+     https://github.com/blackdemon101/101hub-fivem-ac
+     Copyright (c) 2026 101 Hub | Licensed under MIT -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>101 Hub Anti-Cheat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">101</div>
+        <div class="brand-text">
+          <h1>101 HUB <span>ANTI-CHEAT</span></h1>
+          <p>Developed by Black Demon</p>
+        </div>
+      </div>
+
+      <div class="status-strip">
+        <div class="stat"><span id="stat-players">0</span><label>Players</label></div>
+        <div class="stat"><span id="stat-bans">0</span><label>Bans</label></div>
+        <div class="stat"><span id="stat-violations">0</span><label>Violations</label></div>
+        <div class="stat"><span id="stat-uptime">0m</span><label>Uptime</label></div>
+        <div class="stat"><span id="stat-transport">0</span><label>Signed events</label></div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-refresh" class="btn ghost" title="Refresh">Refresh</button>
+        <button id="btn-close" class="btn danger" title="Close (Escape)">Close</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-panel="players">Live Players</button>
+      <button class="tab" data-panel="feed">Detection Feed</button>
+      <button class="tab" data-panel="bans">Ban Management</button>
+      <button class="tab" data-panel="status">System Status</button>
+    </nav>
+
+    <main>
+      <!-- 1. LIVE PLAYERS -->
+      <section id="panel-players" class="panel active">
+        <div class="panel-head">
+          <h2>Live Players</h2>
+          <div class="legend">
+            <span class="dot clean"></span>clean
+            <span class="dot watch"></span>watching
+            <span class="dot alert"></span>alert
+            <span class="dot danger"></span>ban range
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="players-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Ping</th>
+                <th>Score</th>
+                <th>State</th>
+                <th>License</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="players-body">
+              <tr><td colspan="7" class="empty">Waiting for server data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. DETECTION FEED -->
+      <section id="panel-feed" class="panel">
+        <div class="panel-head">
+          <h2>Real-Time Detection Feed</h2>
+          <span class="muted" id="feed-count">0 events</span>
+        </div>
+        <ul id="feed-list" class="feed">
+          <li class="empty">No violations recorded yet.</li>
+        </ul>
+      </section>
+
+      <!-- 3. BAN MANAGEMENT -->
+      <section id="panel-bans" class="panel">
+        <div class="panel-head">
+          <h2>Ban Management</h2>
+          <div class="search-row">
+            <input id="ban-search" type="text" placeholder="Search name, license or ban ID" />
+            <button id="btn-search" class="btn ghost">Search</button>
+            <button id="btn-export" class="btn ghost">Export JSON</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="bans-table">
+            <thead>
+              <tr>
+                <th>Ban ID</th>
+                <th>Player</th>
+                <th>Category</th>
+                <th>Score</th>
+                <th>Reason</th>
+                <th>By</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="bans-body">
+              <tr><td colspan="7" class="empty">Search to load bans.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. SYSTEM STATUS -->
+      <section id="panel-status" class="panel">
+        <div class="panel-head">
+          <h2>System Status</h2>
+          <span class="muted" id="status-summary">-</span>
+        </div>
+        <div id="layers" class="layers"></div>
+        <div class="cards">
+          <div class="card">
+            <h3>Watchdog</h3>
+            <pre id="watchdog-info">-</pre>
+          </div>
+          <div class="card">
+            <h3>Transport</h3>
+            <pre id="transport-info">-</pre>
+          </div>
+          <div class="card">
+            <h3>Evidence</h3>
+            <pre id="evidence-info">-</pre>
+          </div>
+          <div class="card">
+            <h3>Local Client</h3>
+            <pre id="local-info">-</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      101 Hub Anti-Cheat &middot; MIT &middot; Copyright (c) 2026 101 Hub | Developed by Black Demon
+    </footer>
+
+    <div id="toasts" class="toasts"></div>
+  </div>
+
+  <!-- BAN CARD -->
+  <div id="bancard" class="bancard hidden">
+    <div class="bancard-inner">
+      <div class="bancard-brand">101 HUB ANTI-CHEAT</div>
+      <h2>You have been banned</h2>
+      <div class="bancard-row"><span>Ban ID</span><strong id="bc-id">-</strong></div>
+      <div class="bancard-row"><span>Reason</span><strong id="bc-reason">-</strong></div>
+      <div class="bancard-row"><span>Expires</span><strong id="bc-expires">-</strong></div>
+      <div class="bancard-row"><span>Appeal</span><strong id="bc-appeal">-</strong></div>
+      <p class="bancard-foot">Developed by Black Demon</p>
+    </div>
+  </div>
+
+  <!-- SCREENSHOT MODAL -->
+  <div id="shotmodal" class="bancard hidden">
+    <div class="bancard-inner wide">
+      <h2 id="shot-title">Screenshot</h2>
+      <img id="shot-img" alt="Player screenshot" />
+      <button id="shot-close" class="btn danger">Close</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

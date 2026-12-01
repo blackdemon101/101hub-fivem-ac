@@ -1,0 +1,20 @@
+# 101 Hub Anti-Cheat v3.0.0
+# Developed by Black Demon
+# https://github.com/blackdemon101/101hub-fivem-ac
+
+node_modules/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+
+# The dashboard is hand-written plain HTML/CSS/JS and lives in web/dist/.
+# It is NOT a build output and it is committed on purpose: fxmanifest declares
+# ui_page 'web/dist/index.html', so ignoring this folder would ship a resource
+# with no admin panel.
+# web/dist/
+
+# Local editor / tooling state
+.vscode/
+.freebuff/
